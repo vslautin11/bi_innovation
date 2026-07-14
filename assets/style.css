@@ -1,0 +1,386 @@
+/* ─── Шрифт ───────────────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+*, *::before, *::after {
+    font-family: 'Inter', sans-serif;
+    box-sizing: border-box;
+}
+
+/* ─── Убираем стандартный Streamlit padding ───────────────────────── */
+.block-container {
+    padding: 1.25rem 2rem 1rem 2rem !important;
+    max-width: 100% !important;
+}
+
+/* Скрываем стандартный заголовок страницы Streamlit */
+[data-testid="stAppViewBlockContainer"] > div:first-child h1 {
+    display: none;
+}
+
+/* ─── Фон приложения ──────────────────────────────────────────────── */
+[data-testid="stAppViewContainer"] {
+    background-color: #f5f6fa;
+}
+
+[data-testid="stMain"] {
+    background-color: #f5f6fa;
+}
+
+/* ─── Sidebar ─────────────────────────────────────────────────────── */
+[data-testid="stSidebar"] {
+    background-color: #1c2333;
+    border-right: none;
+}
+
+[data-testid="stSidebar"] section {
+    padding-top: 1rem;
+}
+
+/* Все тексты в сайдбаре */
+[data-testid="stSidebar"] p,
+[data-testid="stSidebar"] span,
+[data-testid="stSidebar"] div,
+[data-testid="stSidebar"] label {
+    color: #cbd5e1 !important;
+}
+
+[data-testid="stSidebar"] h1,
+[data-testid="stSidebar"] h2,
+[data-testid="stSidebar"] h3 {
+    color: #f1f5f9 !important;
+}
+
+/* Лейблы фильтров */
+[data-testid="stSidebar"] .stSelectbox label,
+[data-testid="stSidebar"] .stMultiSelect label,
+[data-testid="stSidebar"] .stSlider label {
+    font-size: 0.7rem !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.07em !important;
+    color: #94a3b8 !important;
+}
+
+[data-testid="stSidebar"] hr {
+    border-color: #2d3748 !important;
+    margin: 0.75rem 0 !important;
+}
+
+/* Логотип / шапка сайдбара */
+.sidebar-logo {
+    padding: 0.5rem 1rem 1rem 1rem;
+    border-bottom: 1px solid #2d3748;
+    margin-bottom: 1rem;
+}
+
+.sidebar-logo-title {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #f1f5f9 !important;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    line-height: 1.3;
+}
+
+.sidebar-logo-sub {
+    font-size: 0.65rem;
+    color: #64748b !important;
+    margin-top: 0.2rem;
+}
+
+/* ─── Шапка страницы ──────────────────────────────────────────────── */
+.page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 0.9rem 1.25rem;
+    margin-bottom: 1rem;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+
+.page-header-left {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+}
+
+.page-header-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0;
+    letter-spacing: -0.01em;
+}
+
+.page-header-subtitle {
+    font-size: 0.72rem;
+    color: #94a3b8;
+    margin: 0;
+    font-weight: 400;
+}
+
+.page-header-badge {
+    font-size: 0.65rem;
+    font-weight: 600;
+    background: #eff6ff;
+    color: #3b82f6;
+    padding: 0.2rem 0.6rem;
+    border-radius: 20px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    border: 1px solid #bfdbfe;
+}
+
+/* ─── KPI-карточки ────────────────────────────────────────────────── */
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.kpi-card {
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 1rem 1.1rem;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: 140px;
+}
+
+.kpi-hint {
+    margin-top: auto;
+}
+
+.kpi-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px;
+    height: 100%;
+    border-radius: 10px 0 0 10px;
+}
+
+.kpi-card.blue::before   { background: #3b82f6; }
+.kpi-card.green::before  { background: #22c55e; }
+.kpi-card.amber::before  { background: #f59e0b; }
+.kpi-card.red::before    { background: #ef4444; }
+.kpi-card.violet::before { background: #8b5cf6; }
+
+.kpi-label {
+    font-size: 0.67rem;
+    font-weight: 600;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    margin-bottom: 0.35rem;
+}
+
+.kpi-value {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1;
+    margin-bottom: 0.25rem;
+    letter-spacing: -0.02em;
+}
+
+.kpi-hint {
+    font-size: 0.68rem;
+    color: #cbd5e1;
+    font-weight: 400;
+}
+
+.kpi-delta-pos {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #22c55e;
+}
+
+.kpi-delta-neg {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #ef4444;
+}
+
+/* ─── Секционные карточки ─────────────────────────────────────────── */
+.card {
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    margin-bottom: 0.75rem;
+}
+
+.card-title {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #475569;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+/* ─── Бейджи статусов ─────────────────────────────────────────────── */
+.badge {
+    display: inline-block;
+    padding: 0.18rem 0.55rem;
+    border-radius: 4px;
+    font-size: 0.67rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+}
+
+.badge-red    { background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; }
+.badge-amber  { background: #fffbeb; color: #d97706; border: 1px solid #fde68a; }
+.badge-green  { background: #f0fdf4; color: #16a34a; border: 1px solid #bbf7d0; }
+.badge-blue   { background: #eff6ff; color: #2563eb; border: 1px solid #bfdbfe; }
+
+/* ─── Таблицы ─────────────────────────────────────────────────────── */
+[data-testid="stDataFrame"] {
+    border-radius: 8px;
+    border: 1px solid #e2e8f0 !important;
+    overflow: hidden;
+}
+
+/* ─── Вкладки ─────────────────────────────────────────────────────── */
+[data-testid="stTabs"] [data-baseweb="tab-list"] {
+    background: #f1f5f9;
+    padding: 0.25rem;
+    border-radius: 8px;
+    gap: 0.2rem;
+    border-bottom: none !important;
+}
+
+[data-testid="stTabs"] [data-baseweb="tab"] {
+    border-radius: 6px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: #64748b;
+    padding: 0.35rem 0.9rem;
+    background: transparent;
+    border: none;
+}
+
+[data-testid="stTabs"] [aria-selected="true"] {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    font-weight: 600;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+/* ─── Кнопки ──────────────────────────────────────────────────────── */
+[data-testid="stButton"] > button {
+    border-radius: 7px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    height: 2.1rem;
+    transition: all 0.15s ease;
+    border: 1px solid #e2e8f0;
+    color: #374151;
+    background: #ffffff;
+}
+
+[data-testid="stButton"] > button:hover {
+    border-color: #94a3b8;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+[data-testid="stButton"] > button[kind="primary"] {
+    background: #1c2333;
+    color: #f1f5f9;
+    border-color: #1c2333;
+}
+
+[data-testid="stButton"] > button[kind="primary"]:hover {
+    background: #2d3748;
+    border-color: #2d3748;
+}
+
+/* ─── Стандартные метрики Streamlit ───────────────────────────────── */
+[data-testid="stMetric"] {
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 0.85rem 1rem;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+
+[data-testid="stMetricLabel"] > div {
+    font-size: 0.67rem !important;
+    font-weight: 600 !important;
+    color: #94a3b8 !important;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+}
+
+[data-testid="stMetricValue"] > div {
+    font-size: 1.5rem !important;
+    font-weight: 700 !important;
+    color: #0f172a !important;
+}
+
+/* ─── Selectbox / Multiselect ─────────────────────────────────────── */
+[data-testid="stSelectbox"] > label,
+[data-testid="stMultiSelect"] > label,
+[data-testid="stSlider"] > label,
+[data-testid="stNumberInput"] > label {
+    font-size: 0.7rem !important;
+    font-weight: 600 !important;
+    color: #64748b !important;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+/* ─── Divider ─────────────────────────────────────────────────────── */
+hr {
+    border: none !important;
+    border-top: 1px solid #e2e8f0 !important;
+    margin: 0.75rem 0 !important;
+}
+
+/* ─── Info / Warning / Success блоки ─────────────────────────────── */
+[data-testid="stAlert"] {
+    border-radius: 8px;
+    font-size: 0.8rem;
+    padding: 0.6rem 0.9rem;
+}
+
+/* ─── Caption ─────────────────────────────────────────────────────── */
+[data-testid="stCaptionContainer"] p {
+    font-size: 0.7rem !important;
+    color: #94a3b8 !important;
+}
+
+/* ─── Spinner ─────────────────────────────────────────────────────── */
+[data-testid="stSpinner"] p {
+    font-size: 0.78rem;
+    color: #64748b;
+}
+
+/* ─── Scrollbar ───────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: #f1f5f9; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+/* Скрываем верхнюю полоску не трогая кнопку сайдбара */
+[data-testid="stHeader"] {
+    background: transparent !important;
+    height: 0 !important;
+    min-height: 0 !important;
+}
+
+[data-testid="stDecoration"] {
+    display: none !important;
+}
